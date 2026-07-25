@@ -209,6 +209,37 @@ body {
   background-size: clamp(60px, 8vw, 140px) clamp(60px, 8vw, 140px);
 }
 
+/* Animated spotlight border: rotating conic gradient behind a punched-out center */
+.spotlight-rotate {
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0) border-box;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+  border-radius: 2px;
+}
+
+/* Magnetic release card inner sheen */
+.magnetic-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(184,138,154,0.10) 0%, transparent 50%);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+/* Chroma grid / release section glow wash */
+.chroma-wash {
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(184,138,154,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(245,230,211,0.04) 0%, transparent 45%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

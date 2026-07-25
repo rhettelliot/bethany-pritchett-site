@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import { revealOnEnter } from '@/lib/reveal'
+import { SpotlightBorder } from '@/components/effects/SpotlightBorder'
+import { CurtainReveal } from '@/components/effects/CurtainReveal'
 
 const verses = [
   'Voice is the first instrument.',
@@ -27,18 +29,17 @@ export function Verse() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="verse" className="gallery-section relative overflow-hidden">
+    <CurtainReveal ref={sectionRef} id="verse" className="gallery-section relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-signal-hairline" />
 
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
+      <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
         <h2 className="section-label mb-24">Verse /</h2>
 
-        <div className="relative pl-6 md:pl-10 border-l border-signal/10">
-          <div className="space-y-12 md:space-y-18">
-            {verses.map((line, i) => (
+        <div className="space-y-8 md:space-y-12">
+          {verses.map((line, i) => (
+            <SpotlightBorder key={i} className="verse-line opacity-0">
               <p
-                key={i}
-                className={`verse-line font-display text-2xl md:text-4xl lg:text-5xl leading-[1.25] tracking-[-0.01em] ${
+                className={`font-display text-2xl md:text-4xl lg:text-5xl leading-[1.25] tracking-[-0.01em] py-8 px-6 md:px-10 ${
                   i === verses.length - 1
                     ? 'font-medium italic text-signal-warm'
                     : i === 0
@@ -48,14 +49,14 @@ export function Verse() {
               >
                 {line}
               </p>
-            ))}
-          </div>
+            </SpotlightBorder>
+          ))}
         </div>
 
         <div className="mt-20 rose-thread w-20" />
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-px bg-signal-hairline" />
-    </section>
+    </CurtainReveal>
   )
 }

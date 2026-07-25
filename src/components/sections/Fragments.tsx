@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { revealOnEnter } from '@/lib/reveal'
+import { CurtainReveal } from '@/components/effects/CurtainReveal'
 
 const fragments = [
   { label: '∞', unit: 'RANGE', desc: 'Vocal', color: 'text-signal' },
@@ -24,8 +25,8 @@ export function Fragments() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="gallery-section">
-      <div className="max-w-6xl mx-auto px-6 md:px-12">
+    <CurtainReveal ref={sectionRef} className="gallery-section">
+      <div className="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
         <h2 className="sr-only">By the numbers</h2>
         <div className="section-label mb-16">Signal /</div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-signal-dim">
@@ -35,17 +36,11 @@ export function Fragments() {
               className="frag-cell bg-void-raised p-8 md:p-16 flex flex-col items-center justify-center text-center relative overflow-hidden"
               style={{ transitionDelay: `${i * 40}ms` }}
             >
-              <div
-                className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none sheet-lines"
-              />
-              <div
-                className={`font-mono text-5xl md:text-6xl font-bold tracking-[-0.04em] ${f.color}`}
-              >
+              <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none sheet-lines" />
+              <div className={`font-mono text-5xl md:text-6xl font-bold tracking-[-0.04em] ${f.color}`}>
                 {f.label}
               </div>
-              <div
-                className={`font-mono text-[9px] tracking-[0.25em] uppercase mt-2 opacity-70 ${f.color}`}
-              >
+              <div className={`font-mono text-[9px] tracking-[0.25em] uppercase mt-2 opacity-70 ${f.color}`}>
                 {f.unit}
               </div>
               <div className="font-mono text-[8px] tracking-[0.15em] uppercase mt-1 text-ink-tertiary">
@@ -55,6 +50,6 @@ export function Fragments() {
           ))}
         </div>
       </div>
-    </section>
+    </CurtainReveal>
   )
 }

@@ -11,6 +11,8 @@ import { Release } from '@/components/sections/Release'
 import { Verse } from '@/components/sections/Verse'
 import { CTASection } from '@/components/ui/CTASection'
 import { Footer } from '@/components/layout/Footer'
+import { ScrollStrobe } from '@/components/effects/ScrollStrobe'
+import { RoseDust } from '@/components/effects/RoseDust'
 
 export default function Home() {
   const [entered, setEntered] = useState(() => {
@@ -35,6 +37,8 @@ export default function Home() {
       <Gatekeeper />
       {entered && (
         <SmoothScroll>
+          <ScrollStrobe />
+          <RoseDust />
           <header>
             <Navigation />
           </header>

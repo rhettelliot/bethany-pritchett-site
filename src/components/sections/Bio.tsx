@@ -122,11 +122,7 @@ export function Bio() {
   }, [reduced])
 
   return (
-    <section
-      ref={sectionRef}
-      id="bio"
-      className="relative gallery-section flex items-center overflow-hidden"
-    >
+    <CurtainReveal ref={sectionRef} id="bio" className="gallery-section flex items-center">
       {/* Orbital curves behind the bio */}
       <OrbitalCurves className="absolute top-0 left-0 w-full h-full opacity-60 pointer-events-none" />
 
@@ -203,6 +199,6 @@ export function Bio() {
           </div>
         </div>
       </div>
-    </section>
+    </CurtainReveal>
   )
 }

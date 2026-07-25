@@ -4,6 +4,13 @@ import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '@/lib/useReducedMotion'
 import { ALBUM } from '@/lib/album'
 
+/**
+ * Hero with parallax depth on contour lines.
+ *
+ * Multiple topo/orbital layers are translated at different rates on scroll:
+ * the background grid moves fastest, contour lines slower, and the poetry
+ * title slowest, creating a deep, layered reading experience.
+ */
 function TopographicHero({ className }: { className?: string }) {
   return (
     <svg
@@ -76,6 +83,9 @@ export function Hero() {
   const subRef = useRef<HTMLDivElement>(null)
   const indicatorRef = useRef<HTMLDivElement>(null)
   const catalogRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
+  const topoRef = useRef<HTMLDivElement>(null)
+  const arcsRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
   useEffect(() => {
@@ -121,15 +131,21 @@ export function Hero() {
           yoyo: true,
         })
 
+        // Parallax depth: grid fastest, topo slower, arcs slower still, text slowest.
+        const stConfig = {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.8,
+        }
+        gsap.to(gridRef.current, { y: -120, ease: 'none', scrollTrigger: stConfig })
+        gsap.to(topoRef.current, { y: -70, ease: 'none', scrollTrigger: stConfig })
+        gsap.to(arcsRef.current, { y: -30, ease: 'none', scrollTrigger: stConfig })
+
         gsap.to(titleRef.current, {
           y: -50,
           ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.8,
-          },
+          scrollTrigger: stConfig,
         })
 
         gsap.to(catalogRef.current, {
@@ -171,19 +187,24 @@ export function Hero() {
       ref={heroRef}
       className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
     >
-      <div className="absolute inset-0 grid-lines opacity-[0.35] pointer-events-none" />
+      <div ref={gridRef} className="absolute inset-0 grid-lines opacity-[0.35] pointer-events-none" />
 
-      <div className="absolute inset-0 topo-lines opacity-[0.45] pointer-events-none" />
+      <div ref={topoRef} className="absolute inset-0 topo-lines opacity-[0.45] pointer-events-none" />
 
-      <TopographicHero className="absolute inset-0 opacity-[0.55] pointer-events-none" />
+      <div className="absolute inset-0 opacity-[0.55] pointer-events-none">
+        <TopographicHero className="w-full h-full" />
+      </div>
 
-      <div className="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[700px] pointer-events-none"
+      <div
+        className="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[700px] pointer-events-none"
         style={{
           background: 'radial-gradient(ellipse at 50% 55%, rgba(184,138,154,0.07) 0%, transparent 55%)',
         }}
       />
 
-      <OrbitalArcs className="absolute bottom-[-10%] right-[-10%] w-[55vw] h-[55vw] max-w-[700px] max-h-[700px] opacity-50 pointer-events-none" />
+      <div ref={arcsRef} className="absolute bottom-[-10%] right-[-10%] w-[55vw] h-[55vw] max-w-[700px] max-h-[700px] opacity-50 pointer-events-none">
+        <OrbitalArcs className="w-full h-full" />
+      </div>
 
       {/* Decorative left hairline */}
       <div className="absolute left-[8%] md:left-[12%] top-0 bottom-0 w-px pointer-events-none opacity-[0.06] bg-signal" />

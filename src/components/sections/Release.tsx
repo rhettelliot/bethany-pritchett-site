@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { revealOnEnter } from '@/lib/reveal'
 import { ALBUM } from '@/lib/album'
+import { MagneticReleaseCard } from '@/components/effects/MagneticReleaseCard'
+import { ChromaGrid } from '@/components/effects/ChromaGrid'
+import { TrackMarquee } from '@/components/effects/TrackMarquee'
+import { CurtainReveal } from '@/components/effects/CurtainReveal'
 
 function ConcentricTunnel({ className }: { className?: string }) {
   return (
@@ -76,66 +80,20 @@ export function Release() {
     return () => disposers.forEach((d) => d())
   }, [])
 
-  // Parallax tilt on hover
-  useEffect(() => {
-    if (reduced || !cardRef.current) return
-    const card = cardRef.current
-    let rafId: number | null = null
-    let targetRotateX = 0
-    let targetRotateY = 0
-    let currentRotateX = 0
-    let currentRotateY = 0
-
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t
-
-    const animate = () => {
-      currentRotateX = lerp(currentRotateX, targetRotateX, 0.08)
-      currentRotateY = lerp(currentRotateY, targetRotateY, 0.08)
-      const clampedX = Math.round(currentRotateX * 100) / 100
-      const clampedY = Math.round(currentRotateY * 100) / 100
-      card.style.transform = `perspective(1200px) rotateX(${-clampedX}deg) rotateY(${clampedY}deg)`
-      if (Math.abs(targetRotateX - currentRotateX) > 0.01 || Math.abs(targetRotateY - currentRotateY) > 0.01) {
-        rafId = requestAnimationFrame(animate)
-      } else {
-        rafId = null
-      }
-    }
-
-    const onMove = (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect()
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
-      const cx = rect.width / 2
-      const cy = rect.height / 2
-      targetRotateY = ((x - cx) / cx) * 5
-      targetRotateX = ((y - cy) / cy) * 5
-      if (rafId === null) rafId = requestAnimationFrame(animate)
-    }
-
-    const onLeave = () => {
-      targetRotateX = 0
-      targetRotateY = 0
-      if (rafId === null) rafId = requestAnimationFrame(animate)
-    }
-
-    card.addEventListener('mousemove', onMove)
-    card.addEventListener('mouseleave', onLeave)
-
-    return () => {
-      card.removeEventListener('mousemove', onMove)
-      card.removeEventListener('mouseleave', onLeave)
-      if (rafId !== null) cancelAnimationFrame(rafId)
-    }
-  }, [reduced])
-
   return (
-    <section ref={sectionRef} id="release" className="gallery-section">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <CurtainReveal ref={sectionRef} id="release" className="gallery-section">
+      <ChromaGrid className="opacity-[0.45]" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 md:mb-28">
           <div className="section-label release-info opacity-0">Release /</div>
           <div className="release-stamp opacity-0">
             <Stamp className="text-ink-secondary">
-              Manteis<br />Recordings<br />{ALBUM.year}
+              Manteis
+              <br />
+              Recordings
+              <br />
+              {ALBUM.year}
             </Stamp>
           </div>
         </div>
@@ -143,32 +101,35 @@ export function Release() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Cover with concentric frame tunnel */}
           <div className="release-cover lg:col-span-6 opacity-0">
-            <div
-              ref={cardRef}
-              className="relative aspect-square overflow-hidden transition-all duration-200 ease-out will-change-transform"
-              style={{
-                opacity: loaded ? 1 : 0,
-                border: '1px solid rgba(184,138,154,0.12)',
-              }}
-            >
-              <Image
-                src="/covers/GMGFE.webp"
-                alt={`${ALBUM.title} cover art`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                loading="lazy"
-                onLoad={() => setLoaded(true)}
-                quality={90}
-              />
+            <MagneticReleaseCard className="relative aspect-square">
               <div
-                className="absolute inset-0 pointer-events-none"
+                ref={cardRef}
+                className="relative w-full h-full overflow-hidden"
                 style={{
-                  background: 'radial-gradient(ellipse at 20% 20%, rgba(184,138,154,0.08) 0%, transparent 50%)',
+                  opacity: loaded ? 1 : 0,
+                  border: '1px solid rgba(184,138,154,0.12)',
+                  transition: 'opacity 0.7s ease',
                 }}
-              />
-              <ConcentricTunnel className="absolute inset-0 pointer-events-none" />
-            </div>
+              >
+                <Image
+                  src="/covers/GMGFE.webp"
+                  alt={`${ALBUM.title} cover art`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
+                  onLoad={() => setLoaded(true)}
+                  quality={90}
+                />
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: 'radial-gradient(ellipse at 20% 20%, rgba(184,138,154,0.08) 0%, transparent 50%)',
+                  }}
+                />
+                <ConcentricTunnel className="absolute inset-0 pointer-events-none" />
+              </div>
+            </MagneticReleaseCard>
 
             {/* Sheet-music parallel line pattern under the cover */}
             <div className="mt-12 sheet-lines h-32 w-full opacity-[0.6]" />
@@ -189,9 +150,8 @@ export function Release() {
               </p>
               <div className="rose-thread w-12 mb-8" />
               <p className="font-body text-base md:text-lg leading-[1.9] mb-10 max-w-[55ch] text-ink-secondary">
-                A breathtaking dive into intimacy. Voice and synthesizer woven into
-                poetic architecture — songs that feel like letters you weren&apos;t supposed
-                to read. Alternative songwriting at its most vulnerable and vivid.
+                A breathtaking dive into intimacy. Voice and synthesizer woven into poetic architecture — songs that feel
+                like letters you weren&apos;t supposed to read. Alternative songwriting at its most vulnerable and vivid.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-10">
@@ -242,7 +202,8 @@ export function Release() {
                     <span className="font-mono text-[10px] tracking-[0.15em] text-ink-tertiary text-right">{track.length}</span>
                   </div>
                 ))}
-              </div>              <div className="mt-6 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-tertiary">
+              </div>
+              <div className="mt-6 font-mono text-[9px] tracking-[0.12em] uppercase text-ink-tertiary">
                 Total runtime: 21:11 · 5 tracks · {ALBUM.year} · {ALBUM.label}
               </div>
             </div>
@@ -258,7 +219,11 @@ export function Release() {
             </div>
           </div>
         </div>
+
+        <div className="mt-20 md:mt-28">
+          <TrackMarquee tracks={ALBUM.tracks} />
+        </div>
       </div>
-    </section>
+    </CurtainReveal>
   )
 }

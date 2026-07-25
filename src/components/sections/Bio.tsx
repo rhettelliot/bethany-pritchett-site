@@ -7,10 +7,9 @@ import { ALBUM } from '@/lib/album'
 import { CurtainReveal } from '@/components/effects/CurtainReveal'
 
 const paragraphs = [
-  'Bethany Pritchett writes from the edge of the bed. Voice first, then synthesizer, then the poem that ties them together.',
-  'Her home studio is a quiet room in Seattle where daylight comes through one window and every take is a confession.',
-  'Good Morning, Good Fortune Elephant is a small album about large feelings: five songs that feel like letters you were not supposed to read.',
-  'Alternative, intimate, unproduced-in-the-best-way — this is music made by one person listening carefully to herself.',
+  'Bethany Pritchett makes music in a small room in Seattle — voice, synthesizer, and the words that hold them together.',
+  'Her debut album, Good Morning, Good Fortune Elephant, is five songs recorded at home with one window and one microphone.',
+  'No studio polish. No band. Just one person writing honestly and arranging sound around it.',
 ]
 
 function Stamp({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -156,7 +155,7 @@ export function Bio() {
           <div ref={visualRef} className="bio-visual-track relative flex flex-col items-center">
             <div className="bio-visual opacity-0 relative">
               <div
-                className="relative aspect-[3/4] overflow-hidden circle-mask"
+                className="relative aspect-[3/4] overflow-hidden"
                 style={{
                   opacity: loaded ? 1 : 0,
                   width: 'min(100%, 520px)',

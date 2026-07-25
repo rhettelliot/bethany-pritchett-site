@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { revealOnEnter } from '@/lib/reveal'
 import { ALBUM } from '@/lib/album'
 import { MagneticReleaseCard } from '@/components/effects/MagneticReleaseCard'
-import { ChromaGrid } from '@/components/effects/ChromaGrid'
 import { TrackMarquee } from '@/components/effects/TrackMarquee'
 import { CurtainReveal } from '@/components/effects/CurtainReveal'
 
@@ -81,8 +80,6 @@ export function Release() {
 
   return (
     <CurtainReveal ref={sectionRef} id="release" className="gallery-section">
-      <ChromaGrid className="opacity-[0.45]" />
-
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 md:mb-28">
           <div className="section-label release-info opacity-0">Release /</div>

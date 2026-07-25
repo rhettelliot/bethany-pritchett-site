@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { revealOnEnter } from '@/lib/reveal'
 import { ALBUM } from '@/lib/album'
+import { CurtainReveal } from '@/components/effects/CurtainReveal'
 
 const paragraphs = [
   'Bethany Pritchett writes from the edge of the bed. Voice first, then synthesizer, then the poem that ties them together.',

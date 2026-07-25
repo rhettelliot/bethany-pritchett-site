@@ -19,7 +19,7 @@ export function TrackMarquee({ tracks }: { tracks: readonly { title: string }[] 
     const row = rowRef.current
     let pos = 0
     let raf: number | null = null
-    let speed = 0.35
+    const speed = 0.35
     let hover = false
 
     const step = () => {

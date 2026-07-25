@@ -62,7 +62,6 @@ export const CurtainReveal = forwardRef<
     if (typeof forwardedRef === 'function') {
       forwardedRef(el)
     } else if (forwardedRef) {
-      // eslint-disable-next-line @typescript-eslint/no-extra-semi
       ;(forwardedRef as React.MutableRefObject<HTMLElement | null>).current = el
     }
   }

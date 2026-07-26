@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from 'next'
 import '@/styles/globals.css'
-import localFont from 'next/font/local'
-import { JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import { ALBUM } from '@/lib/album'
 
-const geistSans = localFont({
-  src: './fonts/GeistVF.woff',
-  variable: '--font-body',
-  display: 'swap',
-})
-
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['300', '400', '500', '700'],
+  variable: '--font-body',
+  weight: ['200', '400', '500', '600', '700'],
   display: 'swap',
 })
 
@@ -113,8 +106,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}>
-      <body className="bg-void text-ink antialiased">
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
+      <body className="bg-[#0D0F12] text-[#9EA4B0] antialiased">
+        <div className="grain" />
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <script
           type="application/ld+json"

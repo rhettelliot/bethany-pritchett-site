@@ -3,289 +3,194 @@
 @tailwind utilities;
 
 :root {
-  /* The Void */
-  --void: #000000;
-  --void-raised: #0C0C0C;
-  --void-elevated: #141414;
-  --void-float: #1C1C1C;
+  /* Surfaces — dark slate, not pure black */
+  --color-canvas: #0D0F12;
+  --color-surface: #15181E;
+  --color-surface-hi: #1A1E24;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hi: rgba(255, 255, 255, 0.14);
+  --color-cream: #F4F3EE;
 
-  /* The Signal — dusty rose #B88A9A. Intimate, personal. */
-  --signal: #B88A9A;
-  --signal-dim: rgba(184, 138, 154, 0.10);
-  --signal-border: rgba(184, 138, 154, 0.32);
-  --signal-hairline: rgba(184, 138, 154, 0.07);
-  --signal-glow: rgba(184, 138, 154, 0.07);
-  --signal-pale: #C49DA8;
-  --signal-warm: #D1A9B4;
-  --signal-cream: #F5E6D3;
+  /* Ink — surface-tinted, NEVER flat gray */
+  --color-ink: #F4F3EE;
+  --color-ink-2: #9EA4B0;
+  --color-ink-3: #5C6370;
+  --color-ink-ghost: rgba(244, 243, 238, 0.20);
 
-  /* Typography — cream-forward, intimate */
-  --text-primary: #F5E6D3;
-  --text-secondary: #A89E94;
-  --text-tertiary: #6E6660;
-  --text-ghost: rgba(245, 230, 211, 0.16);
+  /* Signal — solar orange, the ONLY accent */
+  --color-signal: #FF5500;
+  --color-signal-dim: rgba(255, 85, 0, 0.15);
 
-  /* The Edge */
-  --edge-ghost: rgba(245, 230, 211, 0.04);
-  --edge-faint: rgba(245, 230, 211, 0.07);
-  --edge-subtle: rgba(245, 230, 211, 0.12);
-  --edge-clear: rgba(245, 230, 211, 0.20);
+  /* Solar ignition gradient stops */
+  --color-solar-core: #FFE566;
+  --color-solar-blaze: #FF5500;
+  --color-solar-amber: #B33600;
+
+  /* Fonts */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  border-radius: 0;
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink-2);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
 }
 
-html {
-  background: var(--void);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ─── GLOBAL GRAIN — 6% opacity, one layer ─── */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-body {
-  background: var(--void);
-  color: var(--text-primary);
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--signal);
-  color: var(--void);
-}
-
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--void); }
-::-webkit-scrollbar-thumb { background: var(--edge-subtle); }
-::-webkit-scrollbar-thumb:hover { background: var(--signal); }
-
-/* Silkscreen section label */
-.section-label {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-/* Visually hidden, still announced by screen readers */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Hairline divider */
-.hairline {
-  height: 1px;
-  background: var(--edge-faint);
-}
-
-/* Signal-tinted hairline border */
-.border-signal-hairline {
-  border-color: var(--signal-hairline);
-}
-
-/* Signal thread — a short solid rose rule */
-.thread-signal {
-  height: 1px;
-  background: var(--signal-border);
-}
-
-/* Signal button — sharp, quiet, fills on hover */
-.btn-signal {
-  border: 1px solid var(--signal-border);
-  color: var(--signal);
-  background: transparent;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.btn-signal:hover {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--void);
-}
-
-/* Quiet link — tertiary at rest, signal on hover */
-.link-quiet {
-  color: var(--text-tertiary);
-  transition: color 0.15s ease;
-}
-.link-quiet:hover {
-  color: var(--signal);
-}
-
-/* Shared signal-state button variant */
-.btn-soft {
-  background: transparent;
-  border: 1px solid var(--signal-border);
-  color: var(--signal);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.btn-soft:hover {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--void);
-}
-
-/* Decorative one-pixel rose rule */
-.rose-thread {
-  height: 1px;
-  background: var(--signal-border);
-}
-
-/* Decorative ink divider */
-.divider-ink {
-  height: 1px;
-  background: var(--edge-faint);
-}
-
-/* Gallery spacing — huge rhythmic gaps */
-.gallery-section {
-  padding-top: clamp(8rem, 18vh, 16rem);
-  padding-bottom: clamp(8rem, 18vh, 16rem);
-}
-
-/* Circular mask for imagery */
-.circle-mask {
-  clip-path: circle(50% at 50% 50%);
-}
-
-/* Soft circular stamp texture */
-.stamp {
-  border: 1px solid var(--signal-border);
-  border-radius: 9999px;
-  background: radial-gradient(circle at 30% 30%, var(--signal-dim), transparent 70%);
-}
-
-/* Sheet music parallel lines pattern */
-.sheet-lines {
-  background-image: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 18px,
-    var(--signal-hairline) 18px,
-    var(--signal-hairline) 19px
-  );
-}
-
-/* Topographic contour lines — soft dusty rose */
-.topo-lines {
-  background-image: radial-gradient(
-    ellipse 120% 100% at 50% 55%,
-    transparent 0%,
-    transparent 39%,
-    var(--signal-hairline) 40%,
-    var(--signal-hairline) 41%,
-    transparent 42%,
-    transparent 57%,
-    var(--signal-hairline) 58%,
-    var(--signal-hairline) 59%,
-    transparent 60%,
-    transparent 72%,
-    var(--signal-hairline) 73%,
-    var(--signal-hairline) 74%,
-    transparent 75%,
-    transparent 85%,
-    var(--signal-hairline) 86%,
-    var(--signal-hairline) 87%,
-    transparent 88%
-  );
-}
-
-/* Visible grid — airy gallery density */
+/* ─── VISIBLE GRID LINES ─── */
 .grid-lines {
-  background-image:
-    linear-gradient(to right, var(--signal-hairline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--signal-hairline) 1px, transparent 1px);
-  background-size: clamp(60px, 8vw, 140px) clamp(60px, 8vw, 140px);
+  background-image: linear-gradient(to right, var(--color-border) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
 }
 
-/* Animated spotlight border: rotating conic gradient behind a punched-out center */
-.spotlight-rotate {
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0) border-box;
-  -webkit-mask-composite: xor;
-  padding: 1px;
-  border-radius: 2px;
+/* ─── SOLAR GLOW — multi-layered volumetric light ─── */
+.solar-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 229, 102, 0.18) 0%,
+    rgba(255, 85, 0, 0.12) 25%,
+    rgba(179, 54, 0, 0.06) 50%,
+    transparent 70%
+  );
+  filter: blur(40px);
 }
 
-/* Magnetic release card inner sheen */
-.magnetic-inner::after {
-  content: '';
+.cool-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(159, 168, 218, 0.10) 0%,
+    rgba(13, 59, 62, 0.06) 40%,
+    transparent 70%
+  );
+  filter: blur(50px);
+}
+
+/* ─── BENTO CARD ─── */
+.bento {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bento::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: radial-gradient(ellipse at bottom, rgba(255, 85, 0, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ─── DISPLAY NUMBER ─── */
+.display-num {
+  font-family: var(--font-display);
+  font-weight: 200;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--color-ink-ghost);
+}
+
+/* ─── MONO METADATA ─── */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-3);
+  text-transform: uppercase;
+}
+
+/* ─── SIGNAL BUTTON ─── */
+.btn {
+  background: var(--color-signal);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  display: inline-block;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+/* ─── HAIRLINE DIVIDER ─── */
+.hairline {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5rem 0;
+}
+
+/* ─── DITHERED GRADIENT ─── */
+.dithered-gradient {
+  position: relative;
+}
+.dithered-gradient::after {
+  content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(184,138,154,0.10) 0%, transparent 50%);
-  mix-blend-mode: screen;
-  opacity: 0.6;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
 }
 
-/* Chroma grid / release section glow wash */
-.chroma-wash {
-  background:
-    radial-gradient(ellipse at 30% 30%, rgba(184,138,154,0.10) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 70%, rgba(245,230,211,0.04) 0%, transparent 45%);
+/* ─── CLIP PATH GEOMETRIC MASKING ─── */
+.clip-triangle {
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .opacity-0 {
-    opacity: 1 !important;
-  }
+.clip-hex {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 }
-
-/* Keyboard navigation — signal outline, only for keyboard focus */
-:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+.clip-diamond {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
-}
-
-/* Anchored sections land below the fixed nav */
-section[id] {
-  scroll-margin-top: 88px;
-}
-
-/* Skip link */
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  z-index: 1001;
-  padding: 0.75rem 1rem;
-  background: var(--void);
-  color: var(--signal);
-  border: 1px solid var(--signal);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.skip-link:focus {
-  position: fixed;
-  left: 1rem;
-  top: 1rem;
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+.clip-slit {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 20%, 0% 20%, 0% 30%, 100% 30%, 100% 50%, 0% 50%, 0% 60%, 100% 60%, 100% 80%, 0% 80%, 0% 90%, 100% 90%, 100% 100%, 0% 100%);
 }

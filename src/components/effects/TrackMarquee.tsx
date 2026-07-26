@@ -60,7 +60,7 @@ export function TrackMarquee({ tracks }: { tracks: readonly { title: string }[] 
             className="inline-flex items-center gap-6 px-6 group"
             role="listitem"
           >
-            <span className="font-display text-xl md:text-3xl italic text-ink-ghost transition-colors duration-500 group-hover:text-signal-warm">
+            <span className="font-display text-lg md:text-3xl italic text-ink-ghost transition-colors duration-500 group-hover:text-signal-warm">
               {title}
             </span>
             <span className="text-signal/20 text-lg" aria-hidden="true">♦</span>

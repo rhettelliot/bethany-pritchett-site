@@ -26,7 +26,7 @@ export function Fragments() {
 
   return (
     <CurtainReveal ref={sectionRef} className="gallery-section">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 relative z-10">
         <h2 className="sr-only">By the numbers</h2>
         <div className="section-label mb-16">Signal /</div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-signal-dim">
@@ -37,7 +37,7 @@ export function Fragments() {
               style={{ transitionDelay: `${i * 40}ms` }}
             >
               <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none sheet-lines" />
-              <div className={`font-mono text-5xl md:text-6xl font-bold tracking-[-0.04em] ${f.color}`}>
+              <div className={`font-mono text-[clamp(2.5rem,12vw,5rem)] md:text-6xl font-bold tracking-[-0.04em] ${f.color}`}>
                 {f.label}
               </div>
               <div className={`font-mono text-[9px] tracking-[0.25em] uppercase mt-2 opacity-70 ${f.color}`}>

@@ -126,13 +126,13 @@ export function Bio() {
       {/* Orbital curves behind the bio */}
       <OrbitalCurves className="absolute top-0 left-0 w-full h-full opacity-60 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 w-full relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-28 items-start">
-          <div className="bio-text-track md:sticky md:top-[25vh]">
+          <div className="bio-text-track md:sticky md:top-[25vh] col-span-12 md:col-span-6">
             <div className="max-w-[58ch]">
               <div className="bio-label section-label mb-12">{ALBUM.catalog} {'//'} Intimate Protocol</div>
 
-              <h2 className="bio-head font-display text-3xl md:text-5xl lg:text-6xl tracking-[-0.02em] leading-[1.05] mb-10">
+              <h2 className="bio-head font-display text-[clamp(1.75rem,7vw,4.5rem)] md:text-5xl lg:text-6xl tracking-[-0.02em] leading-[1.05] mb-10">
                 <span className="block font-medium italic text-signal-warm">Home studio</span>
                 <span className="block font-normal text-signal-cream">aesthetic.</span>
               </h2>
@@ -152,7 +152,7 @@ export function Bio() {
             </div>
           </div>
 
-          <div ref={visualRef} className="bio-visual-track relative flex flex-col items-center">
+          <div ref={visualRef} className="bio-visual-track relative flex flex-col items-center col-span-12 md:col-span-6">
             <div className="bio-visual opacity-0 relative">
               <div
                 className="relative aspect-[3/4] overflow-hidden"

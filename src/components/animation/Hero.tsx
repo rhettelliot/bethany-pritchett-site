@@ -185,7 +185,7 @@ export function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden pt-16 md:pt-0"
     >
       <div ref={gridRef} className="absolute inset-0 grid-lines opacity-[0.35] pointer-events-none" />
 
@@ -215,7 +215,7 @@ export function Hero() {
         className="absolute right-4 md:right-[8%] top-[12%] z-10 opacity-0"
       >
         <div
-          className="font-mono text-[11vw] md:text-[8vw] lg:text-[7vw] leading-[0.8] tracking-[-0.04em] text-ink-ghost select-none"
+          className="font-mono text-[clamp(2.5rem,11vw,8rem)] md:text-[clamp(4rem,8vw,8rem)] leading-[0.8] tracking-[-0.04em] text-ink-ghost select-none"
           style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
         >
           {ALBUM.catalog}
@@ -223,7 +223,7 @@ export function Hero() {
       </div>
 
       <div ref={titleRef} className="relative z-10 text-center px-6 opacity-0">
-        <h1 className="font-display text-6xl md:text-[9rem] lg:text-[11rem] tracking-[-0.02em] leading-[0.86]">
+        <h1 className="font-display text-[clamp(2.75rem,14vw,11rem)] md:text-[clamp(6rem,11vw,11rem)] tracking-[-0.02em] leading-[0.86]">
           <span className="block font-medium italic text-signal-warm">Bethany</span>
           <span className="block font-normal text-signal-cream">Pritchett</span>
         </h1>

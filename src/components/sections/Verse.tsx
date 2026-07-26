@@ -32,14 +32,14 @@ export function Verse() {
     <CurtainReveal ref={sectionRef} id="verse" className="gallery-section relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-signal-hairline" />
 
-      <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-5xl mx-auto px-6 md:px-10 relative z-10">
         <h2 className="section-label mb-24">Verse /</h2>
 
         <div className="space-y-8 md:space-y-12">
           {verses.map((line, i) => (
             <SpotlightBorder key={i} className="verse-line opacity-0">
               <p
-                className={`font-display text-2xl md:text-4xl lg:text-5xl leading-[1.25] tracking-[-0.01em] py-8 px-6 md:px-10 ${
+                className={`font-display text-[clamp(1.5rem,6vw,4rem)] md:text-4xl lg:text-5xl leading-[1.25] tracking-[-0.01em] py-8 px-6 md:px-10 ${
                   i === verses.length - 1
                     ? 'font-medium italic text-signal-warm'
                     : i === 0

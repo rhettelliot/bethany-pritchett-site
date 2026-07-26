@@ -80,7 +80,7 @@ export function Release() {
 
   return (
     <CurtainReveal ref={sectionRef} id="release" className="gallery-section">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 md:mb-28">
           <div className="section-label release-info opacity-0">Release /</div>
           <div className="release-stamp opacity-0">
@@ -96,7 +96,7 @@ export function Release() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Cover with concentric frame tunnel */}
-          <div className="release-cover lg:col-span-6 opacity-0">
+          <div className="release-cover col-span-12 lg:col-span-6 opacity-0">
             <MagneticReleaseCard className="relative aspect-square">
               <div
                 ref={cardRef}
@@ -131,12 +131,12 @@ export function Release() {
             <div className="mt-12 sheet-lines h-32 w-full opacity-[0.6]" />
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-16">
+          <div className="col-span-12 lg:col-span-6 flex flex-col gap-16">
             <div className="release-info opacity-0">
               <div className="font-mono text-[10px] tracking-[0.2em] uppercase mb-5 text-signal">
                 {ALBUM.catalog} · {ALBUM.year}
               </div>
-              <h2 className="font-display text-4xl md:text-6xl lg:text-7xl tracking-[-0.02em] leading-[0.92] mb-5">
+              <h2 className="font-display text-[clamp(2.25rem,10vw,6rem)] md:text-[clamp(4rem,8vw,6rem)] lg:text-7xl tracking-[-0.02em] leading-[0.92] mb-5">
                 <span className="block font-medium italic text-signal-cream">Good Morning</span>
                 <span className="block font-normal text-signal-warm">Good Fortune</span>
                 <span className="block font-normal italic text-signal-cream">Elephant</span>
@@ -192,7 +192,7 @@ export function Release() {
                     className="grid grid-cols-[2rem_1fr_4rem] md:grid-cols-[3rem_1fr_5rem] gap-4 items-baseline py-5 border-b border-signal-hairline group"
                   >
                     <span className="font-mono text-[10px] tracking-[0.15em] text-ink-tertiary">{track.n}</span>
-                    <span className="font-body text-lg md:text-xl leading-[1.25] text-signal-cream group-hover:text-signal-warm transition-colors">
+                    <span className="font-body text-base md:text-lg leading-[1.25] text-signal-cream group-hover:text-signal-warm transition-colors">
                       {track.title}
                     </span>
                     <span className="font-mono text-[10px] tracking-[0.15em] text-ink-tertiary text-right">{track.length}</span>

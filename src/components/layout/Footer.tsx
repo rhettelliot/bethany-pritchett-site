@@ -3,10 +3,10 @@ import { ALBUM } from '@/lib/album'
 export function Footer() {
   return (
     <footer className="py-24 md:py-36 border-t border-signal-hairline">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
           <div className="md:col-span-1">
-            <h3 className="font-display text-3xl md:text-4xl font-medium italic tracking-[-0.02em]">
+            <h3 className="font-display text-2xl md:text-4xl font-medium italic tracking-[-0.02em]">
               <span className="text-signal-warm">Bethany</span>
               <span className="text-signal-cream">Pritchett</span>
             </h3>
@@ -26,7 +26,7 @@ export function Footer() {
               href="https://open.spotify.com/artist/bethanypritchett"
               target="_blank"
               rel="noreferrer noopener"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
             >
               Spotify
             </a>
@@ -34,7 +34,7 @@ export function Footer() {
               href="https://music.apple.com"
               target="_blank"
               rel="noreferrer noopener"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
             >
               Apple Music
             </a>
@@ -49,7 +49,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="Manteis Recordings — label"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
             >
               Manteis Recordings
             </a>
@@ -58,7 +58,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="Red Shift Mantra — sibling artist"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
             >
               Red Shift Mantra
             </a>
@@ -67,7 +67,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="The Manteis Project — sibling artist"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
             >
               The Manteis Project
             </a>
@@ -76,7 +76,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="Thesan Musique — sibling artist"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet"
             >
               Thesan Musique
             </a>
@@ -85,7 +85,7 @@ export function Footer() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="Brindavan Gardens — sibling artist"
-              className="font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet">
+              className="inline-flex items-center min-h-[44px] font-mono text-[10px] tracking-[0.1em] transition-colors duration-300 link-quiet">
               Brindavan Gardens
             </a>
           </div>

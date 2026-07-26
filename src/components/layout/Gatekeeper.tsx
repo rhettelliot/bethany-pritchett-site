@@ -135,10 +135,10 @@ export function Gatekeeper() {
 
       <div className="relative z-10 text-center px-6">
         <div ref={titleRef} className="opacity-0">
-          <h2 className="font-display text-5xl md:text-7xl lg:text-[8.5rem] font-medium italic tracking-[-0.01em] leading-[0.88] text-signal-warm">
+          <h2 className="font-display text-[clamp(2.25rem,12vw,8.5rem)] md:text-[clamp(5rem,9vw,8.5rem)] font-medium italic tracking-[-0.01em] leading-[0.88] text-signal-warm">
             Bethany
           </h2>
-          <h2 className="font-display text-5xl md:text-7xl lg:text-[8.5rem] font-normal tracking-[-0.01em] leading-[0.88] text-signal-cream">
+          <h2 className="font-display text-[clamp(2.25rem,12vw,8.5rem)] md:text-[clamp(5rem,9vw,8.5rem)] font-normal tracking-[-0.01em] leading-[0.88] text-signal-cream">
             Pritchett
           </h2>
         </div>

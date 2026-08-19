@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   creator: 'Bethany Pritchett',
   publisher: 'Manteis Recordings',
   metadataBase: new URL('https://bethanypritchett.com'),
+  icons: {
+    icon: '/favicon.svg',
+  },
   alternates: {
     canonical: 'https://bethanypritchett.com',
   },

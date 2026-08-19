@@ -15,7 +15,7 @@ export function Navigation() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-40 bg-void/90 border-b border-signal-hairline">
       <div className="max-w-7xl mx-auto px-6 md:px-10 h-14 flex items-center justify-between">
-        <a href="#" className="font-display text-lg font-medium italic tracking-[-0.02em] text-signal-warm">
+        <a href="/" className="font-display text-lg font-medium italic tracking-[-0.02em] text-signal-warm">
           BP
           <span className="font-mono text-[8px] tracking-[0.15em] ml-2 not-italic text-ink-tertiary">
             {ALBUM.catalog}
